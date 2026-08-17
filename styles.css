@@ -1,0 +1,189 @@
+/* --- CORE CSS PAGE DESIGN STYLES --- */
+:root {
+    --background-color: #0f172a;  /* Core Background (Dark Slate) */
+    --card-bg: #1e293b;           /* Layout Container Modules */
+    --primary-color: #6366f1;     /* Active Indigo Accent */
+    --secondary-color: #4f46e5;   /* Darker Indigo Focus */
+    --text-color: #f8fafc;        /* High Contrast Main Text */
+    --light-text: #94a3b8;        /* Muted Descriptive Text */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Responsive Navigation Bar Layout */
+nav {
+    background-color: var(--card-bg);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #1e293b;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--light-text);
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--text-color);
+}
+
+/* Page Content Frame Architecture */
+main {
+    flex: 1;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.page {
+    display: none;
+    animation: slideUp 0.4s ease-in-out;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Shared Component UI Assets */
+h1 { margin-bottom: 1rem; color: var(--primary-color); }
+p { margin-bottom: 1.5rem; color: var(--light-text); }
+
+.btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.btn:hover { background-color: var(--secondary-color); }
+.btn:active { transform: scale(0.98); }
+
+/* Techie Profile Components layout */
+.techie-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+    padding: 2rem;
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    max-width: 800px;
+    margin-top: 1.5rem;
+    border: 1px solid #334155;
+}
+
+.techie-avatar {
+    width: 120px;
+    height: 120px;
+    background: #334155;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    flex-shrink: 0;
+}
+
+.techie-title {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.techie-desc {
+    margin: 0; 
+    color: var(--light-text);
+}
+
+/* Contact Page Form Element Design */
+.contact-form {
+    background: var(--card-bg);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+    max-width: 500px;
+    border: 1px solid #334155;
+}
+
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    background-color: #334155;
+    color: var(--text-color);
+    border: 1px solid #475569;
+    border-radius: 6px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus, .form-group textarea:focus {
+    border-color: var(--primary-color);
+}
+
+.form-group input::placeholder, .form-group textarea::placeholder {
+    color: #64748b;
+}
+
+/* Global Footer Layout */
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    background: var(--card-bg);
+    color: var(--light-text);
+    border-top: 1px solid #1e293b;
+    margin-top: auto;
+}

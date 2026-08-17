@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechHub Platform Hub</title>
+    <!-- External Stylesheet Link -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Navigation Router Header -->
+    <nav>
+        <div class="logo">🚀 TechHub</div>
+        <ul class="nav-links">
+            <li><a onclick="switchPage('home')" id="nav-home" class="active">Home Page</a></li>
+            <li><a onclick="switchPage('techie')" id="nav-techie">Techie of Day</a></li>
+            <li><a onclick="switchPage('contact')" id="nav-contact">Contact of Day</a></li>
+        </ul>
+    </nav>
+
+    <!-- Routed Pages Overlays -->
+    <main>
+        <!-- 1. Home Page Section -->
+        <section id="home" class="page active">
+            <h1>Welcome to TechHub Home Page</h1>
+            <p>Your centralized dark-theme workspace for learning modern layout styling frameworks, component structure rendering, and executing clean behavioral scripts.</p>
+            <button class="btn" onclick="switchPage('techie')">View Techie Profile</button>
+        </section>
+
+        <!-- 2. Techie of the Day Page Section -->
+        <section id="techie" class="page">
+            <h1>Featured Techie of the Day</h1>
+            <p>Recognizing exceptional engineering achievements and development contributions inside our ecosystem.</p>
+            <div class="techie-card">
+                <div class="techie-avatar">👩‍💻</div>
+                <div>
+                    <h2>newtone omondi</h2>
+                    <h4 class="techie-title">Systems Architect</h4>
+                    <p class="techie-desc">Pioneering software engineer specializing in analytical mechanics, processing logic algorithms, and robust architectural control structures.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Contact of the Day Page Section -->
+        <section id="contact" class="page">
+            <h1>Contact of the Day</h1>
+            <p>Submit your messaging parameters directly to dispatch an alert payload straight to our dashboard terminal loop.</p>
+            <form class="contact-form" onsubmit="handleFormSubmit(event)">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" required placeholder="Your name parameters">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" required placeholder="username@domain.com">
+                </div>
+                <div class="form-group">
+                    <label for="message">Message Payload</label>
+                    <textarea id="message" rows="4" required placeholder="Type your core inquiries here..."></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Transmit Parameters</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 TechHub Platform Ecosystem. All operations normal.</p>
+    </footer>
+
+    <!-- External JavaScript Production File -->
+    <script src="app.js"></script>
+</body>
+</html>
